@@ -9,7 +9,10 @@ Tools:
 ### Step One: Prepare the Topology
 **Striping out the crystal waters**
 > grep "HOH" 1AKI.pdb > 1AKI_clean.pdb
+
 Output: 1AKI_clean.pdb
+
 **Topology generation** *Module: pdb2gmx*
 > gmx pdb2gmx -f 1AKI_clean.pdb -o 1AKI_processed.gro -water tip3p
+
 Output: 1AKI_processed.gro, topol.top, and posre.itp
