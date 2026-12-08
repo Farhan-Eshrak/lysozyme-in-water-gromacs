@@ -2,7 +2,7 @@
 ;	File 'mdout.mdp' was generated
 ;	By user: genomescripter (1000)
 ;	On host: kingsLanding
-;	At date: Tue Dec  8 19:56:53 2026
+;	At date: Tue Dec  8 20:18:29 2026
 ;
 ;	Created by:
 ;	                     :-) GROMACS - gmx grompp, 2026.4 (-:
@@ -11,7 +11,7 @@
 ;	Data prefix:  /usr/local/gromacs
 ;	Working dir:  /home/genomescripter/FARHAN_Dict/GROMACS/lysozyme-in-water-1AKI
 ;	Command line:
-;	  gmx grompp -f inputs/ions.mdp -c 1AKI_solv.gro -p topol.top -o ions.tpr
+;	  gmx grompp -f inputs/minim.mdp -c 1AKI_solv_ions.gro -p topol.top -o em.tpr
 
 ; VARIOUS PREPROCESSING OPTIONS
 ; Preprocessor information: use cpp syntax.
@@ -99,7 +99,7 @@ rlist                    = 1
 
 ; OPTIONS FOR ELECTROSTATICS AND VDW
 ; Method for doing electrostatics
-coulombtype              = cutoff
+coulombtype              = PME
 coulomb-modifier         = Potential-shift-Verlet
 rcoulomb-switch          = 0
 rcoulomb                 = 1.0
@@ -175,7 +175,7 @@ annealing-temp           =
 ; GENERATE VELOCITIES FOR STARTUP RUN
 gen-vel                  = no
 gen-temp                 = 300
-gen-seed                 = -1115695138
+gen-seed                 = -103069537
 
 ; OPTIONS FOR BONDS    
 constraints              = none

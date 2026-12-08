@@ -32,7 +32,29 @@ Output: 1AKI_solv.gro, topol.top (updated), #topol.top.1# (backup topol.top)
 > gmx grompp -f inputs/ions.mdp -c 1AKI_solv.gro -p topol.top -o ions.tpr  
 
 Output: ions.tpr, mdout.mdp, topol.top (updated)  
+
 **Embedding ions** *Module: genion*
 > gmx genion -s ions.tpr -o 1AKI_solv_ions.gro -p topol.top -pname NA -nname CL -neutral  
 
 Output: 1AKI_solv_ions, topol.top (updated), #topol.top.2# (backup topol.top)
+
+### Step Five: Energy Minimization
+**Assembling the binary input** *Module: grompp*
+> gmx grompp -f inputs/minim.mdp -c 1AKI_solv_ions.gro -p topol.top -o em.tpr  
+
+Output: em.tpr, mdout.mdp (updated)
+
+**Energy Minimization MD Run** *Module: mdrun*
+> gmx mdrun -v -deffnm em  
+
+Output: em.log, em.edr, em.trr, em.gro 
+
+**Energy Analysis of em.edr File** *Module: energy*
+> gmx energy -f em.edr -o potential.xvg  
+
+Output: potential.xvg  
+
+**Analyzing potential.xvg** *Tool: xmgrace*
+> xmgrace potential.xvg  
+
+
