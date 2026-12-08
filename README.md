@@ -5,6 +5,7 @@ Force Field: charmm36-feb2026_cgenff-5.0.ff
 Tools:
 - Python 3.12.16
 - GROMACS version:     2026.4
+- Xmgrace
 
 ### Step One: Prepare the Topology
 **Striping out the crystal waters**
@@ -57,4 +58,19 @@ Output: potential.xvg
 **Analyzing potential.xvg** *Tool: xmgrace*
 > xmgrace potential.xvg  
 
+### Step Six: Equilibration
+**Phase-1: NVT ensemble**
+**Preparing the binary input file for the NVT** *Module: grompp*
+> gmx grompp -f inputs/nvt.mdp -c em.gro -r em.gro -p topol.top -o nvt.tpr  
 
+Output: nvt.tpr (updated), mdout.mdp (updated)  
+
+**NVT molecular dynamics equilibration simulation using nvt.tpr** *Module: mdrun*
+> gmx mdrun -deffnm nvt  
+
+Output: nvt.log, nvt.edr, nvt.gro, nvt.cpt, nvt.trr  
+
+**Analyzing Temparature Progressiom** *Module: energy*
+> gmx energy -f nvt.edr -o temperature.xvg
+
+Output: temperature.xvg

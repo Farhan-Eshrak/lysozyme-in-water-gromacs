@@ -1,0 +1,45 @@
+# This file was created Tue Dec  8 21:37:01 2026
+# Created by:
+#                      :-) GROMACS - gmx energy, 2026.4 (-:
+# 
+# Executable:   /usr/local/gromacs/bin/gmx
+# Data prefix:  /usr/local/gromacs
+# Working dir:  /home/genomescripter/FARHAN_Dict/GROMACS/lysozyme-in-water-1AKI
+# Command line:
+#   gmx energy -f nvt.edr -o temperature.xvg
+# gmx energy is part of G R O M A C S:
+#
+# God Rules Over Mankind, Animals, Cosmos and Such
+#
+@    title "GROMACS Energies"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "(K)"
+@TYPE xy
+@ view 0.15, 0.15, 0.75, 0.85
+@ legend on
+@ legend box on
+@ legend loctype view
+@ legend 0.78, 0.8
+@ legend length 2
+@ s0 legend "Temperature"
+    0.000000  298.270203
+    5.000000  276.591370
+   10.000000  293.300812
+   15.000000  298.683624
+   20.000000  296.941010
+   25.000000  300.318878
+   30.000000  297.586029
+   35.000000  298.071991
+   40.000000  300.058838
+   45.000000  299.250793
+   50.000000  298.491089
+   55.000000  298.119293
+   60.000000  296.618195
+   65.000000  297.665436
+   70.000000  297.935455
+   75.000000  296.025482
+   80.000000  297.805817
+   85.000000  295.427216
+   90.000000  295.911957
+   95.000000  295.434174
+  100.000000  296.774536
